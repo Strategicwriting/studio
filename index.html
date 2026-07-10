@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Writing Studio — Premium Digital Publications</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Preload hero image for faster LCP -->
+    <link rel="preload" as="image" href="hero-bg.jpg" fetchpriority="high">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #E8E0D4;
+            --cream-dark: #D5CDBF;
+            --charcoal: #2C2420;
+            --charcoal-light: #3D342C;
+            --gold: #B8A07A;
+            --gold-light: #C9B896;
+            --text-dark: #2C2420;
+            --text-light: #E8E0D4;
+            --text-muted: #8A7E72;
+            --border: rgba(44, 36, 32, 0.15);
+            --border-light: rgba(232, 224, 212, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            scrollbar-gutter: stable;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 24px 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: padding 0.3s ease;
+
+        }
+
+        .navbar.scrolled {
+            background: rgba(232, 224, 212, 0.98);
+            padding: 16px 48px;
+            box-shadow: 0 1px 0 var(--border);
+        }
+
+        .navbar.scrolled .nav-link { color: var(--text-dark); }
+        .navbar.scrolled .logo { color: var(--text-dark); }
+        .navbar.scrolled .hamburger span { background: var(--text-dark); }
+
+        .navbar .logo { color: var(--text-light); }
+        .navbar .hamburger span { background: var(--text-light); }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--text-light);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover { opacity: 0.6; }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 1.5px;
+            background: var(--text-dark);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
+
+        /* ========== MOBILE MENU ========== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            visibility: hidden;
+            width: 100%;
+            height: 100vh;
+            background: var(--cream);
+            z-index: 999;
+            padding: 100px 40px 40px;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active { right: 0; visibility: visible; }
+
+        .mobile-menu .menu-section { margin-bottom: 40px; }
+
+        .mobile-menu .menu-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .mobile-menu .menu-link {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            transition: color 0.3s ease;
+        }
+
+        .mobile-menu .menu-link:hover { color: var(--gold); }
+
+        .mobile-menu .menu-email {
+            font-size: 14px;
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .mobile-menu .menu-footer {
+            margin-top: auto;
+            padding-top: 40px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ========== SECTION BASE ========== */
+        .cv-section { }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+            padding: 0 24px;
+            animation: fadeInUp 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .hero-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--text-light);
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: rgba(232, 224, 212, 0.8);
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 32px;
+            font-family: 'Inter', sans-serif;
+            font-size: 10.5px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 100px;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: var(--cream);
+            color: var(--charcoal);
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border: 1.5px solid rgba(232, 224, 212, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: rgba(232, 224, 212, 0.1);
+            border-color: rgba(232, 224, 212, 0.6);
+        }
+
+        .btn-dark {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        .btn-dark:hover { background: var(--charcoal-light); }
+
+        .btn-light-outline {
+            background: transparent;
+            color: var(--charcoal);
+            border: 1.5px solid var(--border);
+        }
+
+        .btn-light-outline:hover {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+
+        /* ========== DARK SECTIONS (shared pattern) ========== */
+        .dark-section {
+            position: relative;
+            width: 100%;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .dark-section-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .dark-section-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .dark-section-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .dark-section-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 48px;
+        }
+
+        /* ========== PHILOSOPHY SECTION ========== */
+        .philosophy-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .philosophy-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.2;
+            color: var(--text-light);
+        }
+
+        .philosophy-attribution {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-top: 24px;
+            display: block;
+        }
+
+        .philosophy-text {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: rgba(232, 224, 212, 0.85);
+        }
+
+        .philosophy-text p + p { margin-top: 20px; }
+
+        /* ========== SERVICES SECTION ========== */
+        .services-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .services-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .services-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4.5vw, 56px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .services-list { list-style: none; }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(232, 224, 212, 0.15);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .service-item:hover { color: var(--gold); }
+
+        .service-item span:last-child {
+            font-size: 16px;
+            opacity: 0.5;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .service-item:hover span:last-child {
+            transform: translateX(4px);
+            opacity: 1;
+        }
+
+        /* ========== PROCESS SECTION ========== */
+        .process-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .process-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .process-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(36px, 4.5vw, 56px);
+            font-weight: 300;
+            line-height: 1.1;
+            color: var(--text-light);
+            margin-bottom: 32px;
+        }
+
+        .process-steps { list-style: none; }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(232, 224, 212, 0.15);
+        }
+
+        .step-number {
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--gold);
+            min-width: 28px;
+        }
+
+        .step-name {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+        }
+
+        /* ========== FEATURED WORK SECTION ========== */
+        .featured-work {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .featured-work-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .featured-work-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-work-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .featured-work-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 100px 24px;
+            max-width: 700px;
+        }
+
+        .featured-work-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .featured-work-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 300;
+            line-height: 1.15;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .featured-work-image {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 32px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .featured-work-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .featured-work-image:hover img { transform: scale(1.03); }
+
+        .featured-work-desc {
+            font-size: 14px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: rgba(232, 224, 212, 0.8);
+            margin-bottom: 24px;
+        }
+
+        .featured-work-link {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .featured-work-link:hover { color: var(--gold-light); }
+
+        /* ========== SELECTED WORK (GALLERY ONLY) ========== */
+        .selected-work {
+            background: var(--cream);
+            padding: 80px 24px;
+
+        }
+
+        .selected-work-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .work-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(44, 36, 32, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .work-item:nth-child(1) { transform: translateY(0); }
+        .work-item:nth-child(2) { transform: translateY(-20px); }
+        .work-item:nth-child(3) { transform: translateY(20px); }
+        .work-item:nth-child(4) { transform: translateY(-10px); }
+
+        .work-item:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 12px 40px rgba(44, 36, 32, 0.2);
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            aspect-ratio: 4/3;
+        }
+
+        /* ========== CTA SECTION ========== */
+        .cta {
+            position: relative;
+            width: 100%;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .cta-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .cta-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cta-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 100px 24px;
+            max-width: 700px;
+        }
+
+        .cta-label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            display: block;
+        }
+
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 300;
+            line-height: 1.05;
+            color: var(--text-light);
+            margin-bottom: 40px;
+        }
+
+        .cta-email {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(232, 224, 212, 0.7);
+            text-decoration: none;
+            margin-top: 24px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .cta-email:hover { color: var(--gold); }
+
+        /* ========== FOOTER ========== */
+        .footer {
+            background: var(--cream);
+            padding: 80px 48px 40px;
+
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 60px;
+        }
+
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            font-weight: 300;
+            line-height: 1.7;
+            color: var(--text-muted);
+            max-width: 300px;
+        }
+
+        .footer-heading {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .footer-links { list-style: none; }
+
+        .footer-links li + li { margin-top: 14px; }
+
+        .footer-link {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover { color: var(--gold); }
+
+        .footer-email {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-dark);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-email:hover { color: var(--gold); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 60px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+
+        /* ========== SCROLL REVEAL ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            /* Faster transition - 0.6s instead of 0.8s */
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ========== KEYFRAMES ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== PREFERS REDUCED MOTION ========== */
+        /* Respect user's motion preferences - disable animations for accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .hero-content {
+                animation: none;
+                opacity: 1;
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .navbar { padding: 20px 24px; }
+            .navbar.scrolled { padding: 14px 24px; }
+
+            .philosophy-content,
+            .services-content,
+            .process-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 80px 24px;
+            }
+
+            .selected-work-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .work-item:nth-child(1),
+            .work-item:nth-child(2),
+            .work-item:nth-child(3),
+            .work-item:nth-child(4) {
+                transform: translateY(0);
+            }
+
+            .footer {
+                padding: 60px 24px 30px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero { min-height: 600px; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 220px; }
+
+            .services-content,
+            .process-content,
+            .philosophy-content { padding: 60px 20px; }
+
+            .featured-work-content,
+            .cta-content { padding: 60px 20px; }
+
+            .selected-work { padding: 50px 16px; }
+            .selected-work-grid { gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">Strategic Writing Studio</a>
+        <ul class="nav-links">
+            <li><a href="#work" class="nav-link">Work</a></li>
+            <li><a href="#process" class="nav-link">Process</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-section">
+            <p class="menu-label">Navigation</p>
+            <a href="#work" class="menu-link">Work</a>
+            <a href="#process" class="menu-link">Process</a>
+            <a href="#about" class="menu-link">About</a>
+        </div>
+        <div class="menu-section">
+            <p class="menu-label">Get in Touch</p>
+            <a href="mailto:hellostrategicwriting@gmail.com" class="menu-email">hellostrategicwriting@gmail.com</a>
+        </div>
+        <div class="menu-footer">
+            <p>&copy; 2025 Strategic Writing Studio. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="hero-bg.jpg" alt="Strategic Writing Studio" fetchpriority="high" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-label">Publication Studio</span>
+            <h1 class="hero-title">Strategic<br>Writing Studio</h1>
+            <p class="hero-subtitle">Beautifully structured publications that educate, position, and establish authority.</p>
+            <div class="hero-buttons">
+                <a href="#work" class="btn btn-primary">View Portfolio</a>
+                <a href="mailto:hellostrategicwriting@gmail.com" class="btn btn-outline">Start a Project</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PHILOSOPHY SECTION ========== -->
+    <section class="dark-section cv-section" id="about">
+        <div class="dark-section-bg">
+            <img src="philosophy-bg.jpg" alt="Writing philosophy" loading="lazy" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="dark-section-overlay"></div>
+        <div class="dark-section-content philosophy-content reveal">
+            <div>
+                <h2 class="philosophy-quote">Writing is easy.<br>Thinking clearly is not.</h2>
+                <span class="philosophy-attribution">&mdash; The Studio's Point of View</span>
+            </div>
+            <div class="philosophy-text">
+                <p>Most documents fail long before the first sentence is written. The problem isn't grammar or vocabulary &mdash; it's structure, clarity, and knowing how to transform expertise into something people understand, trust, and remember.</p>
+                <p>That's where Strategic Writing Studio comes in. Every project begins with strategy and ends with a publication designed to educate, persuade, and position your brand with authority.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES SECTION ========== -->
+    <section class="dark-section cv-section">
+        <div class="dark-section-bg">
+            <img src="services-bg.jpg" alt="Our services" loading="lazy" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="dark-section-overlay"></div>
+        <div class="dark-section-content services-content reveal">
+            <div>
+                <span class="services-label">What We Do</span>
+                <h2 class="services-title">Premium Digital<br>Publications</h2>
+            </div>
+            <ul class="services-list">
+                <li class="service-item"><span>eBooks</span><span>&rarr;</span></li>
+                <li class="service-item"><span>Whitepapers</span><span>&rarr;</span></li>
+                <li class="service-item"><span>Reports</span><span>&rarr;</span></li>
+                <li class="service-item"><span>Founder Guides</span><span>&rarr;</span></li>
+                <li class="service-item"><span>Newsletters</span><span>&rarr;</span></li>
+                <li class="service-item"><span>Digital Magazines</span><span>&rarr;</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS SECTION ========== -->
+    <section class="dark-section cv-section" id="process">
+        <div class="dark-section-bg">
+            <img src="process-bg.jpg" alt="Our process" loading="lazy" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="dark-section-overlay"></div>
+        <div class="dark-section-content process-content reveal">
+            <div>
+                <span class="process-label">How We Work</span>
+                <h2 class="process-title">A Simple,<br>Repeatable<br>Process</h2>
+            </div>
+            <ul class="process-steps">
+                <li class="process-step">
+                    <span class="step-number">01</span>
+                    <span class="step-name">Discover</span>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">02</span>
+                    <span class="step-name">Structure</span>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">03</span>
+                    <span class="step-name">Write</span>
+                </li>
+                <li class="process-step">
+                    <span class="step-number">04</span>
+                    <span class="step-name">Refine</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED WORK SECTION ========== -->
+    <section class="featured-work cv-section" id="work">
+        <div class="featured-work-bg">
+            <img src="featured-bg.jpg" alt="Featured work" loading="lazy" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="featured-work-overlay"></div>
+        <div class="featured-work-content reveal">
+            <span class="featured-work-label">Featured Work</span>
+            <h2 class="featured-work-title">Lead Magnet Blueprint</h2>
+            <div class="featured-work-image">
+                <img src="book-1.jpg" alt="Lead Magnet Blueprint - Explorer's Handbook" loading="lazy" decoding="async" width="400" height="520">
+            </div>
+            <p class="featured-work-desc">How to Turn One Idea Into a Lead Magnet That Gets Downloaded</p>
+            <a href="lead-magnet-blueprint.html" class="featured-work-link">View Sample Publication &rarr;</a>
+        </div>
+    </section>
+
+    <!-- ========== SELECTED WORK - IMAGES ONLY ========== -->
+    <section class="selected-work">
+        <div class="selected-work-grid reveal">
+            <div class="work-item">
+                <img src="book-2.jpg" alt="Publication work sample 1" loading="lazy" decoding="async" width="300" height="225">
+            </div>
+            <div class="work-item">
+                <img src="book-3.jpg" alt="Publication work sample 2" loading="lazy" decoding="async" width="300" height="225">
+            </div>
+            <div class="work-item">
+                <img src="book-4.jpg" alt="Publication work sample 3" loading="lazy" decoding="async" width="300" height="225">
+            </div>
+            <div class="work-item">
+                <img src="book-5.jpg" alt="Publication work sample 4" loading="lazy" decoding="async" width="300" height="225">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA SECTION ========== -->
+    <section class="cta cv-section">
+        <div class="cta-bg">
+            <img src="cta-bg.jpg" alt="Start a project" loading="lazy" decoding="async" width="1920" height="1080">
+        </div>
+        <div class="cta-overlay"></div>
+        <div class="cta-content reveal">
+            <span class="cta-label">Ready When You Are</span>
+            <h2 class="cta-title">Build Something<br>Worth Keeping</h2>
+            <a href="mailto:hellostrategicwriting@gmail.com" class="btn btn-primary">Start a Project</a>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div>
+                <p class="footer-brand">Strategic Writing Studio</p>
+                <p class="footer-desc">Beautifully structured publications that educate, position, and establish authority.</p>
+            </div>
+            <div>
+                <p class="footer-heading">Navigation</p>
+                <ul class="footer-links">
+                    <li><a href="#work" class="footer-link">Work</a></li>
+                    <li><a href="#process" class="footer-link">Process</a></li>
+                    <li><a href="#about" class="footer-link">About</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="footer-heading">Get in Touch</p>
+                <a href="mailto:hellostrategicwriting@gmail.com" class="footer-email">hellostrategicwriting@gmail.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Strategic Writing Studio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ========== NAVBAR SCROLL BEHAVIOR ==========
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const heroEl = document.querySelector('.hero');
+        let heroHeight = heroEl.offsetHeight;
+        let ticking = false;
+
+        function updateNavbar() {
+            const scrolled = window.scrollY > heroHeight - 100;
+            navbar.classList.toggle('scrolled', scrolled);
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateNavbar);
+                ticking = true;
+            }
+        }, { passive: true });
+
+        window.addEventListener('resize', () => {
+            heroHeight = heroEl.offsetHeight;
+            updateNavbar();
+        }, { passive: true });
+
+        updateNavbar();
+
+        // ========== MOBILE MENU ==========
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        });
+
+        document.querySelectorAll('.mobile-menu .menu-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ========== SCROLL REVEAL ==========
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
